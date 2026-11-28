@@ -1658,6 +1658,22 @@ audio {
     padding: 2.5rem 0 4rem;
   }
 
+  .hero-slide-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(34, 10, 22, 0.72) 0%,
+        rgba(122, 22, 67, 0.64) 50%,
+        rgba(34, 10, 22, 0.52) 100%
+      ),
+      linear-gradient(
+        to top,
+        rgba(34, 10, 22, 0.62) 0%,
+        rgba(34, 10, 22, 0.32) 40%,
+        transparent 75%
+      );
+  }
+
   .hero-slide-content {
     max-width: 100%;
     padding: 1.5rem 1rem 3.5rem;
@@ -1982,7 +1998,7 @@ audio {
   /* Hero carousel mobile display */
   .hero-carousel-container {
     min-height: 0;
-    height: clamp(320px, 88vw, 350px);
+    height: clamp(370px, 100vw, 420px);
   }
 
   .hero-slide {
@@ -2001,16 +2017,6 @@ audio {
     align-items: flex-end;
     justify-content: flex-start;
     padding: 0 20px 2.8rem;
-  }
-
-  .hero-slide-overlay {
-    background: linear-gradient(
-      to top,
-      rgba(34, 10, 22, 0.94) 0%,
-      rgba(34, 10, 22, 0.82) 30%,
-      rgba(34, 10, 22, 0.38) 58%,
-      rgba(34, 10, 22, 0.06) 100%
-    );
   }
 
   .hero-slide:nth-child(2) .hero-slide-bg {
@@ -2259,6 +2265,13 @@ audio {
   .doc-btn .btn {
     width: 100%;
     text-align: center;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 520px) and (orientation: landscape) {
+  .hero-carousel-container {
+    min-height: 0;
+    height: clamp(300px, 82vh, 340px);
   }
 }
 

@@ -100,6 +100,18 @@ async function loadAnnouncements() {
       <div class="container">
         ${announcements.map(item => {
           const link = safeAnnouncementUrl(item.link);
+          let isContactLink = false;
+
+          try {
+            const currentUrl = new URL(document.baseURI);
+            const announcementUrl = new URL(link, document.baseURI);
+
+            isContactLink =
+              announcementUrl.origin === currentUrl.origin &&
+              announcementUrl.pathname.toLowerCase() === '/contact.html';
+          } catch (error) {
+            isContactLink = false;
+          }
 
           return `
             <article class="announcement-item
@@ -131,7 +143,7 @@ async function loadAnnouncements() {
                      href="${link}"
                      target="_blank"
                      rel="noopener noreferrer">
-                    Read More →
+                    ${isContactLink ? 'Contact Info' : 'Read More'} →
                   </a>
                 ` : ''}
 
