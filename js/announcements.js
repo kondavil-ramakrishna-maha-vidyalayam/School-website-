@@ -25,7 +25,7 @@ function safeAnnouncementUrl(value) {
     const url = new URL(value, document.baseURI);
 
     if (url.protocol === 'https:' ||
-        url.protocol === 'http:') {
+      url.protocol === 'http:') {
       return escapeAnnouncementHTML(url.href);
     }
   } catch (error) {
@@ -99,21 +99,21 @@ async function loadAnnouncements() {
     container.innerHTML = `
       <div class="container">
         ${announcements.map(item => {
-          const link = safeAnnouncementUrl(item.link);
-          let isContactLink = false;
+      const link = safeAnnouncementUrl(item.link);
+      let isContactLink = false;
 
-          try {
-            const currentUrl = new URL(document.baseURI);
-            const announcementUrl = new URL(link, document.baseURI);
+      try {
+        const currentUrl = new URL(document.baseURI);
+        const announcementUrl = new URL(link, document.baseURI);
 
-            isContactLink =
-              announcementUrl.origin === currentUrl.origin &&
-              announcementUrl.pathname.toLowerCase() === '/contact.html';
-          } catch (error) {
-            isContactLink = false;
-          }
+        isContactLink =
+          announcementUrl.origin === currentUrl.origin &&
+          announcementUrl.pathname.toLowerCase() === '/contact.html';
+      } catch (error) {
+        isContactLink = false;
+      }
 
-          return `
+      return `
             <article class="announcement-item
               ${item.important ? 'announcement-important' : ''}">
 
@@ -124,8 +124,8 @@ async function loadAnnouncements() {
 
                 <div class="announcement-label">
                   ${item.important
-                    ? 'Important Announcement'
-                    : 'அறிவித்தல் | Announcement'}
+          ? 'Important Announcement'
+          : 'அறிவித்தல் | Announcement'}
                 </div>
 
                 <p class="announcement-tamil" lang="ta">
@@ -143,14 +143,13 @@ async function loadAnnouncements() {
                      href="${link}"
                      target="_blank"
                      rel="noopener noreferrer">
-                    ${isContactLink ? 'Contact Info' : 'Read More'} →
-                  </a>
+Contact Info →                  </a>
                 ` : ''}
 
               </div>
             </article>
           `;
-        }).join('')}
+    }).join('')}
       </div>
     `;
 
